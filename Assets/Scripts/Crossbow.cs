@@ -3,9 +3,15 @@ using UnityEngine;
 public class Crossbow : MonoBehaviour
 {
     private Transform Target;
+    [Header("Attributes")]
+    public float firerate = 1f;
+    private float firecountdown = 0f;   
     public float Range = 10f;
+    [Header("Setup Fields")]
     public string enemytag = "Enemy";
     public Transform Bow;
+    public GameObject Arrow;
+    public Transform firepoint;
 
     [SerializeField]
     private float turnspeed = 10f;
@@ -44,6 +50,23 @@ public class Crossbow : MonoBehaviour
         Quaternion lookRotation = Quaternion.LookRotation(dir);
         Vector3 rotation = Quaternion.Lerp(Bow.rotation, lookRotation, turnspeed * Time.deltaTime).eulerAngles;
         Bow.rotation = Quaternion.Euler(0f, rotation.y, 0f);
+
+        if (firecountdown <= 0){
+            Shoot();
+            firecountdown = 1f / firerate;
+        }
+
+        firecountdown -= Time.deltaTime;
+    }
+
+    void Shoot(){
+        Debug.Log("Shoot!");
+        GameObject arrow = (GameObject)Instantiate(Arrow, firepoint.position, firepoint.rotation);
+
+        Arrow _arrow = arrow.GetComponent<Arrow>();
+        if (_arrow != null){
+            _arrow.Seek(Target);
+        }
     }
     void OnDrawGizmosSelected(){
         Gizmos.DrawWireSphere(transform.position, Range);
