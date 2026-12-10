@@ -93,3 +93,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b259abdcef0b5424caa1fd6f16012f84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  speed: 25
+  impact_effect: {fileID: 2808720805529667084, guid: e3c61ec70bf05394686d8dc6e2d7da8d, type: 3}

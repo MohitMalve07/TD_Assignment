@@ -4,6 +4,7 @@ public class Arrow : MonoBehaviour
 {
     private Transform target;
     public float speed = 25f;
+    public GameObject impact_effect;
 
     public void Seek(Transform _target){
         target = _target;
@@ -28,5 +29,7 @@ public class Arrow : MonoBehaviour
 
     void HitTarget(){
         Debug.Log("Hit!");
+        Instantiate(impact_effect, transform.position, transform.rotation);
+        Destroy(gameObject);
     }
 }
