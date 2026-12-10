@@ -1,8 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Configuration data for a single enemy wave.
-/// </summary>
 [CreateAssetMenu(fileName = "WaveData", menuName = "Tower Defence/Wave Data")]
 public class WaveDataSO : ScriptableObject
 {

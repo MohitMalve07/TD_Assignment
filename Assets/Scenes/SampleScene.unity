@@ -2028,6 +2028,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1002900823}
   - component: {fileID: 1002900822}
+  - component: {fileID: 1002900824}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -2065,6 +2066,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1002900824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002900821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cc2f2f7e7c04eb49a340f05e02e3417, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildManager
+  selectedTower: {fileID: 11400000, guid: bb83d719016a4b14fa6b642f16d4523c, type: 2}
+  coins: 200
 --- !u!1 &1005483542
 GameObject:
   m_ObjectHideFlags: 0

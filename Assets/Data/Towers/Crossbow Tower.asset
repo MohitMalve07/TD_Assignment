@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a697dd9185bc795449257179909f2a64, type: 3}
   m_Name: Crossbow Tower
   m_EditorClassIdentifier: Assembly-CSharp::TowerDataSO
-  prefab: {fileID: 0}
+  prefab: {fileID: 3637152050572660120, guid: aea1a4ac49776f94a8b082ab9856f312, type: 3}
   cost: 50
   damage: 25
   range: 10

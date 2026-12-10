@@ -1,8 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Configuration data for an enemy type.
-/// </summary>
 [CreateAssetMenu(fileName = "EnemyData", menuName = "Tower Defence/Enemy Data")]
 public class EnemyDataSO : ScriptableObject
 {
