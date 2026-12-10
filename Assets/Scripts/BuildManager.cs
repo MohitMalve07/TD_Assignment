@@ -7,7 +7,6 @@ public class BuildManager : MonoBehaviour
     public static BuildManager instance;
 
     public TowerDataSO selectedTower;
-    public int coins = 200;
 
     private Node hoveredNode;
 
@@ -18,6 +17,12 @@ public class BuildManager : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.instance != null && GameManager.instance.gameEnded)
+        {
+            ClearHover();
+            return;
+        }
+
         if (Pointer.current == null || Camera.main == null)
         {
             return;
@@ -61,7 +66,12 @@ public class BuildManager : MonoBehaviour
 
     public bool CanBuild()
     {
-        return selectedTower != null && selectedTower.prefab != null && coins >= selectedTower.cost;
+        if (selectedTower == null || selectedTower.prefab == null || PlayerStats.instance == null)
+        {
+            return false;
+        }
+
+        return PlayerStats.instance.coins >= selectedTower.cost;
     }
 
     public void BuildTowerOn(Node node)
@@ -71,8 +81,12 @@ public class BuildManager : MonoBehaviour
             return;
         }
 
-        coins -= selectedTower.cost;
-        node.PlaceTower(selectedTower.prefab);
+        if (!PlayerStats.instance.SpendCoins(selectedTower.cost))
+        {
+            return;
+        }
+
+        node.PlaceTower(selectedTower);
     }
 
     void ClearHover()

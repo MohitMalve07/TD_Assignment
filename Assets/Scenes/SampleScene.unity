@@ -2029,6 +2029,8 @@ GameObject:
   - component: {fileID: 1002900823}
   - component: {fileID: 1002900822}
   - component: {fileID: 1002900824}
+  - component: {fileID: 1002900826}
+  - component: {fileID: 1002900825}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -2048,6 +2050,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 710d8f0b036bfd44c9f03c27cca1a703, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  waves: []
   EnemyPrefab: {fileID: 4589834955863873922, guid: 260d605887f64454094fe008861aca79, type: 3}
   Startnode: {fileID: 480673443}
   Wavetime: 5
@@ -2079,7 +2082,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildManager
   selectedTower: {fileID: 11400000, guid: bb83d719016a4b14fa6b642f16d4523c, type: 2}
-  coins: 200
+--- !u!114 &1002900825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002900821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acaad4163aaee02428d79a9a0ae0863c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  startCoins: 200
+  startLives: 10
+  coins: 0
+  lives: 0
+  wavesSurvived: 0
+  enemiesDefeated: 0
+  coinsEarned: 0
+--- !u!114 &1002900826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002900821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba5ea64b2cb5fb44aa7a67a7263b784c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  gameEnded: 0
 --- !u!1 &1005483542
 GameObject:
   m_ObjectHideFlags: 0

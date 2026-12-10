@@ -4,8 +4,10 @@ public class Crossbow : MonoBehaviour
 {
     private Transform Target;
     [Header("Attributes")]
+    public TowerDataSO towerData;
+    public float damage = 25f;
     public float firerate = 1f;
-    private float firecountdown = 0f;   
+    private float firecountdown = 0f;
     public float Range = 10f;
     [Header("Setup Fields")]
     public string enemytag = "Enemy";
@@ -16,33 +18,53 @@ public class Crossbow : MonoBehaviour
     [SerializeField]
     private float turnspeed = 10f;
 
-    void Start(){
+    void Start()
+    {
+        if (towerData != null)
+        {
+            damage = towerData.damage;
+            Range = towerData.range;
+            firerate = towerData.fireRate;
+        }
+
         InvokeRepeating("UpdateTarget", 0f, 0.5f);
     }
-    
-    void UpdateTarget(){
+
+    void UpdateTarget()
+    {
         GameObject[] enemies = GameObject.FindGameObjectsWithTag(enemytag);
         float shortestdistance = Mathf.Infinity;
         GameObject nearestEnemy = null;
 
-        foreach (GameObject enemy in enemies){
+        foreach (GameObject enemy in enemies)
+        {
             float distancetoenemy = Vector3.Distance(transform.position, enemy.transform.position);
-            if (distancetoenemy < shortestdistance){
+            if (distancetoenemy < shortestdistance)
+            {
                 shortestdistance = distancetoenemy;
                 nearestEnemy = enemy;
             }
         }
 
-        if (nearestEnemy != null && shortestdistance <= Range){
-                Target = nearestEnemy.transform;
-            }
-        else {
+        if (nearestEnemy != null && shortestdistance <= Range)
+        {
+            Target = nearestEnemy.transform;
+        }
+        else
+        {
             Target = null;
         }
     }
 
-    void Update(){
-        if (Target == null){
+    void Update()
+    {
+        if (GameManager.instance != null && GameManager.instance.gameEnded)
+        {
+            return;
+        }
+
+        if (Target == null)
+        {
             return;
         }
 
@@ -51,7 +73,8 @@ public class Crossbow : MonoBehaviour
         Vector3 rotation = Quaternion.Lerp(Bow.rotation, lookRotation, turnspeed * Time.deltaTime).eulerAngles;
         Bow.rotation = Quaternion.Euler(0f, rotation.y, 0f);
 
-        if (firecountdown <= 0){
+        if (firecountdown <= 0)
+        {
             Shoot();
             firecountdown = 1f / firerate;
         }
@@ -59,16 +82,24 @@ public class Crossbow : MonoBehaviour
         firecountdown -= Time.deltaTime;
     }
 
-    void Shoot(){
-        Debug.Log("Shoot!");
+    void Shoot()
+    {
+        if (Arrow == null || firepoint == null)
+        {
+            return;
+        }
+
         GameObject arrow = (GameObject)Instantiate(Arrow, firepoint.position, firepoint.rotation);
 
         Arrow _arrow = arrow.GetComponent<Arrow>();
-        if (_arrow != null){
-            _arrow.Seek(Target);
+        if (_arrow != null)
+        {
+            _arrow.Seek(Target, damage);
         }
     }
-    void OnDrawGizmosSelected(){
+
+    void OnDrawGizmosSelected()
+    {
         Gizmos.DrawWireSphere(transform.position, Range);
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Node : MonoBehaviour
 {
-    public Color hoverColor = Color.white;
+    public Color hoverColor = Color.gray;
     public Vector3 positionOffset = new Vector3(0f, 0.5f, 0f);
 
     private Renderer rend;
@@ -34,14 +34,21 @@ public class Node : MonoBehaviour
         }
     }
 
-    public void PlaceTower(GameObject towerPrefab)
+    public void PlaceTower(TowerDataSO towerData)
     {
-        if (HasTower || towerPrefab == null)
+        if (HasTower || towerData == null || towerData.prefab == null)
         {
             return;
         }
 
-        tower = Instantiate(towerPrefab, transform.position + positionOffset, Quaternion.identity);
+        tower = Instantiate(towerData.prefab, transform.position + positionOffset, Quaternion.identity);
+
+        Crossbow crossbow = tower.GetComponent<Crossbow>();
+        if (crossbow != null && crossbow.towerData == null)
+        {
+            crossbow.towerData = towerData;
+        }
+
         SetHover(false);
     }
 }
