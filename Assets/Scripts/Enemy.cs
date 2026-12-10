@@ -20,7 +20,7 @@ public class Enemy : MonoBehaviour
     }
 
     void GetNextDirection(){
-        if (index > Directions.points.Length - 1){
+        if (index >= Directions.points.Length - 1){
             Destroy(gameObject);
             return;
         }
