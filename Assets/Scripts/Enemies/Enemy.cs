@@ -1,7 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    public static readonly List<Enemy> activeEnemies = new List<Enemy>();
+
     public EnemyDataSO enemyData;
     public float speed = 10f;
     public float health = 100f;
@@ -11,9 +14,18 @@ public class Enemy : MonoBehaviour
     private Transform target;
     private int index;
     private bool isDead;
+    private float defaultHealth;
 
-    void Start()
+    void Awake()
     {
+        defaultHealth = health;
+    }
+
+    void OnEnable()
+    {
+        isDead = false;
+        index = 0;
+
         if (enemyData != null)
         {
             health = enemyData.health;
@@ -21,11 +33,25 @@ public class Enemy : MonoBehaviour
             damage = enemyData.damage;
             coins = enemyData.coins;
         }
+        else
+        {
+            health = defaultHealth;
+        }
 
         if (Directions.points != null && Directions.points.Length > 0)
         {
             target = Directions.points[0];
         }
+
+        if (!activeEnemies.Contains(this))
+        {
+            activeEnemies.Add(this);
+        }
+    }
+
+    void OnDisable()
+    {
+        activeEnemies.Remove(this);
     }
 
     void Update()
@@ -73,7 +99,7 @@ public class Enemy : MonoBehaviour
             PlayerStats.instance.enemiesDefeated++;
         }
 
-        Destroy(gameObject);
+        ObjectPool.Instance.Return(gameObject);
     }
 
     void GetNextDirection()
@@ -85,16 +111,11 @@ public class Enemy : MonoBehaviour
                 PlayerStats.instance.TakeDamage(damage);
             }
 
-            Destroy(gameObject);
+            ObjectPool.Instance.Return(gameObject);
             return;
         }
 
         index++;
         target = Directions.points[index];
-    }
-
-    void OnDestroy()
-    {
-        WaveSpawner.enemiesAlive = Mathf.Max(0, WaveSpawner.enemiesAlive - 1);
     }
 }

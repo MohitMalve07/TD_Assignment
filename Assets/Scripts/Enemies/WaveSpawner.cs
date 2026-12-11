@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class WaveSpawner : MonoBehaviour
 {
-    public static int enemiesAlive;
-
     public WaveDataSO[] waves;
     public Transform EnemyPrefab;
     public Transform Startnode;
@@ -15,7 +13,7 @@ public class WaveSpawner : MonoBehaviour
 
     void Awake()
     {
-        enemiesAlive = 0;
+        Enemy.activeEnemies.Clear();
     }
 
     void Update()
@@ -27,7 +25,7 @@ public class WaveSpawner : MonoBehaviour
 
         if (waves != null && waves.Length > 0 && waveIndex >= waves.Length)
         {
-            if (!isSpawning && enemiesAlive <= 0 && GameManager.instance != null)
+            if (!isSpawning && Enemy.activeEnemies.Count == 0 && GameManager.instance != null)
             {
                 GameManager.instance.Victory();
             }
@@ -96,7 +94,6 @@ public class WaveSpawner : MonoBehaviour
 
     void SpawnEnemy(GameObject prefab)
     {
-        Instantiate(prefab, Startnode.position, Startnode.rotation);
-        enemiesAlive++;
+        ObjectPool.Instance.Get(prefab, Startnode.position, Startnode.rotation);
     }
 }

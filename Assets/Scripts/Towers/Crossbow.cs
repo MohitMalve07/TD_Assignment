@@ -32,12 +32,17 @@ public class Crossbow : MonoBehaviour
 
     void UpdateTarget()
     {
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag(enemytag);
         float shortestdistance = Mathf.Infinity;
-        GameObject nearestEnemy = null;
+        Enemy nearestEnemy = null;
 
-        foreach (GameObject enemy in enemies)
+        for (int i = 0; i < Enemy.activeEnemies.Count; i++)
         {
+            Enemy enemy = Enemy.activeEnemies[i];
+            if (enemy == null || !enemy.gameObject.activeInHierarchy)
+            {
+                continue;
+            }
+
             float distancetoenemy = Vector3.Distance(transform.position, enemy.transform.position);
             if (distancetoenemy < shortestdistance)
             {
@@ -63,8 +68,9 @@ public class Crossbow : MonoBehaviour
             return;
         }
 
-        if (Target == null)
+        if (Target == null || !Target.gameObject.activeInHierarchy)
         {
+            Target = null;
             return;
         }
 
@@ -89,7 +95,7 @@ public class Crossbow : MonoBehaviour
             return;
         }
 
-        GameObject arrow = (GameObject)Instantiate(Arrow, firepoint.position, firepoint.rotation);
+        GameObject arrow = ObjectPool.Instance.Get(Arrow, firepoint.position, firepoint.rotation);
 
         Arrow _arrow = arrow.GetComponent<Arrow>();
         if (_arrow != null)

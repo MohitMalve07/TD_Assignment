@@ -13,11 +13,16 @@ public class Arrow : MonoBehaviour
         damage = _damage;
     }
 
+    void OnDisable()
+    {
+        target = null;
+    }
+
     void Update()
     {
-        if (target == null)
+        if (target == null || !target.gameObject.activeInHierarchy)
         {
-            Destroy(gameObject);
+            ObjectPool.Instance.Return(gameObject);
             return;
         }
 
@@ -43,10 +48,16 @@ public class Arrow : MonoBehaviour
 
         if (impact_effect != null)
         {
-            GameObject effect = Instantiate(impact_effect, transform.position, transform.rotation);
-            Destroy(effect, 2f);
+            GameObject effect = ObjectPool.Instance.Get(impact_effect, transform.position, transform.rotation);
+            ParticleSystem ps = effect.GetComponent<ParticleSystem>();
+            if (ps != null)
+            {
+                ps.Clear();
+                ps.Play();
+            }
+            ObjectPool.Instance.ReturnAfter(effect, 2f);
         }
 
-        Destroy(gameObject);
+        ObjectPool.Instance.Return(gameObject);
     }
 }
