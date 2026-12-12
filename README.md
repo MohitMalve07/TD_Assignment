@@ -25,4 +25,4 @@ Features Implemented
 - Game Over / Victory screen 
 
 Known Limitations
-- [e.g., No audio/IAP/shop implemented due to assessment time constraints]
+- No audio/IAP/shop implemented due to assessment time constraints
