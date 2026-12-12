@@ -43,10 +43,16 @@ public class Node : MonoBehaviour
 
         tower = Instantiate(towerData.prefab, transform.position + positionOffset, Quaternion.identity);
 
-        Crossbow crossbow = tower.GetComponent<Crossbow>();
+        Crossbow crossbow = tower.GetComponentInChildren<Crossbow>();
         if (crossbow != null && crossbow.towerData == null)
         {
             crossbow.towerData = towerData;
+        }
+
+        Cannon cannon = tower.GetComponentInChildren<Cannon>();
+        if (cannon != null && cannon.towerData == null)
+        {
+            cannon.towerData = towerData;
         }
 
         SetHover(false);

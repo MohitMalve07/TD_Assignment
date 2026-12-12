@@ -17,7 +17,7 @@ public class BuildManager : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.instance != null && GameManager.instance.gameEnded)
+        if (Time.timeScale == 0f || (GameManager.instance != null && GameManager.instance.gameEnded))
         {
             ClearHover();
             return;

@@ -155,6 +155,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3033e24da2237af47b0888c93bc1fd15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  towerData: {fileID: 11400000, guid: bb83d719016a4b14fa6b642f16d4523c, type: 2}
+  damage: 25
   firerate: 1
   Range: 10
   enemytag: Enemy

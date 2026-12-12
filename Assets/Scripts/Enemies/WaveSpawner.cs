@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class WaveSpawner : MonoBehaviour
 {
+    public static WaveSpawner instance;
+
     public WaveDataSO[] waves;
     public Transform EnemyPrefab;
     public Transform Startnode;
@@ -11,8 +13,11 @@ public class WaveSpawner : MonoBehaviour
     private int waveIndex = 0;
     private bool isSpawning;
 
+    public int TotalWaves => waves != null ? waves.Length : 0;
+
     void Awake()
     {
+        instance = this;
         Enemy.activeEnemies.Clear();
     }
 
