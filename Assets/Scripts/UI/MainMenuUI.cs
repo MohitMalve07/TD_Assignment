@@ -3,7 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuUI : MonoBehaviour
 {
-    public string gameSceneName = "Assets_Test";
+    public string gameSceneName = "Game";
+    public string settingsSceneName = "Settings";
     public GameObject settingsPanel;
 
     public void Play()
@@ -16,7 +17,10 @@ public class MainMenuUI : MonoBehaviour
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
+            return;
         }
+
+        SceneManager.LoadScene(settingsSceneName);
     }
 
     public void CloseSettings()

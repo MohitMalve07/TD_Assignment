@@ -1086,7 +1086,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f58c04e7911727d4682a09605831d93f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuUI
-  gameSceneName: Assets_Test
+  gameSceneName: Game
+  settingsSceneName: Settings
   settingsPanel: {fileID: 0}
 --- !u!1 &1865385487
 GameObject:
