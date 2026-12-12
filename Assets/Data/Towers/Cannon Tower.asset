@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a697dd9185bc795449257179909f2a64, type: 3}
   m_Name: Cannon Tower
   m_EditorClassIdentifier: Assembly-CSharp::TowerDataSO
-  prefab: {fileID: 0}
-  cost: 50
-  damage: 25
-  range: 10
-  fireRate: 1
+  prefab: {fileID: 245452175926394832, guid: 3b601ab0ac8de1448a5b4d3421639e1f, type: 3}
+  cost: 75
+  damage: 30
+  range: 12
+  fireRate: 1.5

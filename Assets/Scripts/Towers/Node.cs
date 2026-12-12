@@ -55,6 +55,12 @@ public class Node : MonoBehaviour
             cannon.towerData = towerData;
         }
 
+        Turret turret = tower.GetComponentInChildren<Turret>();
+        if (turret != null && turret.towerData == null)
+        {
+            turret.towerData = towerData;
+        }
+
         SetHover(false);
     }
 }
