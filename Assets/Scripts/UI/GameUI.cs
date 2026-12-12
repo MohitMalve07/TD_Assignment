@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameUI : MonoBehaviour
@@ -7,13 +8,42 @@ public class GameUI : MonoBehaviour
     public Text coinsText;
     public Text waveText;
     public GameObject pauseMenu;
+    public GameObject victoryPanel;
+    public GameObject defeatPanel;
+    public string mainMenuSceneName = "MainMenu";
 
     private int lastLives = -1;
     private int lastCoins = -1;
     private int lastWave = -1;
+    private bool resultShown;
 
     void Update()
     {
+        if (!resultShown && GameManager.instance != null && GameManager.instance.gameEnded)
+        {
+            resultShown = true;
+
+            if (pauseMenu != null)
+            {
+                pauseMenu.SetActive(false);
+            }
+
+            if (GameManager.instance.isVictory)
+            {
+                if (victoryPanel != null)
+                {
+                    victoryPanel.SetActive(true);
+                }
+            }
+            else
+            {
+                if (defeatPanel != null)
+                {
+                    defeatPanel.SetActive(true);
+                }
+            }
+        }
+
         if (PlayerStats.instance == null)
         {
             return;
@@ -43,6 +73,11 @@ public class GameUI : MonoBehaviour
 
     public void Pause()
     {
+        if (GameManager.instance != null && GameManager.instance.gameEnded)
+        {
+            return;
+        }
+
         if (pauseMenu != null)
         {
             pauseMenu.SetActive(true);
@@ -73,6 +108,12 @@ public class GameUI : MonoBehaviour
         {
             GameManager.instance.Restart();
         }
+    }
+
+    public void GoToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 
     public void Exit()

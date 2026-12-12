@@ -6,11 +6,13 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
 
     public bool gameEnded;
+    public bool isVictory;
 
     void Awake()
     {
         instance = this;
         gameEnded = false;
+        isVictory = false;
         Time.timeScale = 1f;
     }
 
@@ -22,6 +24,7 @@ public class GameManager : MonoBehaviour
         }
 
         gameEnded = true;
+        isVictory = false;
         Debug.Log("Game Over");
     }
 
@@ -33,6 +36,7 @@ public class GameManager : MonoBehaviour
         }
 
         gameEnded = true;
+        isVictory = true;
         Debug.Log("Victory");
     }
 
